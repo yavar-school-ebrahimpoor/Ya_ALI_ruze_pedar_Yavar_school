@@ -1,832 +1,721 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عرض ارادت به مولا علی (ع) | روز پدر و مرد مبارک</title>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --gold: #dfb15b;
-            --gold-light: #fef1c9;
-            --emerald: #0b3d2e;
-            --emerald-dark: #041f17;
-            --text-light: #f4ede2;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>میلاد امیرالمؤمنین (ع) | تبریک روز پدر و مرد</title>
+  <meta name="description" content="کارت تبریک تعاملی روز پدر و روز مرد، زیارت معنوی و حمایت از مدرسه استثنایی اوتیسم یاور اهواز">
+  <style>
+    :root {
+      --bg-dark: #070d18;
+      --bg-card: rgba(14, 26, 47, 0.88);
+      --gold-primary: #f2c94c;
+      --gold-light: #ffe89e;
+      --gold-deep: #b3831b;
+      --text-main: #f0f4fc;
+      --text-muted: #cbd5e1;
+      --accent-glow: rgba(242, 201, 76, 0.35);
+      --border-gold: rgba(242, 201, 76, 0.45);
+      --font-family: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Vazirmatn', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background: radial-gradient(circle at center, #134636 0%, #051d16 70%, #020c09 100%);
-            color: var(--text-light);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow-x: hidden;
-            position: relative;
-        }
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 20%, rgba(20, 45, 85, 0.6) 0%, transparent 70%),
+        radial-gradient(circle at 50% 80%, rgba(179, 131, 27, 0.15) 0%, transparent 60%);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      line-height: 1.8;
+      padding: 16px;
+    }
 
-        /* پس‌زمینه ذره‌ای و نوری */
-        .stars-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 40px 70px, rgba(223, 177, 91, 0.8), rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 150px 120px, #dfb15b, rgba(0,0,0,0));
-            background-repeat: repeat;
-            background-size: 200px 200px;
-            opacity: 0.35;
-            animation: twinkle 4s infinite linear;
-            pointer-events: none;
-            z-index: 1;
-        }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
 
-        @keyframes twinkle {
-            0% { opacity: 0.25; }
-            50% { opacity: 0.45; }
-            100% { opacity: 0.25; }
-        }
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-glow);
+      animation: fadeIn 0.8s ease-out forwards;
+      position: relative;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 600px;
-            padding: 20px;
-            z-index: 2;
-            position: relative;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        .screen {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            animation: fadeIn 0.8s ease-in-out forwards;
-        }
+    .hidden {
+      display: none !important;
+    }
 
-        .screen.active {
-            display: flex;
-        }
+    h1, h2, h3 {
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 10px rgba(242, 201, 76, 0.3);
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
 
-        /* صفحه ۱: کارت‌های تبریک */
-        .header-title {
-            color: var(--gold);
-            font-size: 1.8rem;
-            font-weight: 900;
-            margin-bottom: 8px;
-            text-shadow: 0 0 15px rgba(223, 177, 91, 0.5);
-        }
+    p {
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
 
-        .header-subtitle {
-            font-size: 0.95rem;
-            opacity: 0.85;
-            margin-bottom: 25px;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-deep));
+      color: #070d18;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(242, 201, 76, 0.35);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      font-family: inherit;
+      margin: 8px 4px;
+    }
 
-        .cards-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            width: 100%;
-        }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(242, 201, 76, 0.55);
+      filter: brightness(1.08);
+    }
 
-        .greeting-card {
-            background: rgba(11, 61, 46, 0.7);
-            border: 1px solid rgba(223, 177, 91, 0.5);
-            border-radius: 18px;
-            padding: 22px 18px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4), inset 0 0 15px rgba(223, 177, 91, 0.1);
-            backdrop-filter: blur(8px);
-            transition: transform 0.3s ease;
-        }
+    .btn-secondary {
+      background: rgba(242, 201, 76, 0.15);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      box-shadow: none;
+    }
 
-        .greeting-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--gold);
-        }
+    .btn-secondary:hover {
+      background: rgba(242, 201, 76, 0.25);
+    }
 
-        .card-badge {
-            display: inline-block;
-            background: linear-gradient(45deg, #b8860b, #dfb15b);
-            color: #041f17;
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 4px 14px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-        }
+    /* شمارش معکوس و مراقبه */
+    .meditation-box {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
 
-        .card-text {
-            font-size: 0.95rem;
-            line-height: 1.8;
-            margin-bottom: 18px;
-            text-align: justify;
-            text-align-last: center;
-        }
+    .countdown-number {
+      font-size: 4.8rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+      text-shadow: 0 0 30px rgba(242, 201, 76, 0.7);
+      animation: pulseNum 1.2s infinite alternate;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
 
-        .btn-gold {
-            background: linear-gradient(135deg, #dfb15b 0%, #b8860b 100%);
-            color: #082117;
-            border: none;
-            padding: 12px 28px;
-            font-size: 1rem;
-            font-weight: 700;
-            border-radius: 25px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(223, 177, 91, 0.4);
-            transition: all 0.3s ease;
-            width: 85%;
-        }
+    @keyframes pulseNum {
+      from { transform: scale(0.95); opacity: 0.85; }
+      to { transform: scale(1.05); opacity: 1; }
+    }
 
-        .btn-gold:hover {
-            box-shadow: 0 6px 20px rgba(223, 177, 91, 0.7);
-            transform: scale(1.02);
-        }
+    .meditation-text {
+      font-size: 1.35rem;
+      line-height: 2.1;
+      color: var(--text-main);
+      font-weight: 600;
+      max-width: 580px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
 
-        /* صفحه ۲: شمارش معکوس و آرامش */
-        .countdown-circle {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            border: 3px solid var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--gold);
-            margin: 30px 0;
-            box-shadow: 0 0 30px rgba(223, 177, 91, 0.5), inset 0 0 20px rgba(223, 177, 91, 0.2);
-            animation: pulse 1s infinite alternate;
-        }
+    /* اسلاید زیارت */
+    .tour-frame {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      background-color: #000;
+      margin-bottom: 20px;
+    }
 
-        @keyframes pulse {
-            from { transform: scale(0.95); opacity: 0.8; }
-            to { transform: scale(1.05); opacity: 1; }
-        }
+    .tour-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 1.2s ease-in-out, transform 5s ease-out;
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
 
-        .meditation-quote {
-            font-size: 1.25rem;
-            line-height: 2;
-            color: var(--gold-light);
-            min-height: 80px;
-            padding: 0 15px;
-            transition: opacity 0.4s ease;
-        }
+    .tour-img.active {
+      opacity: 1;
+      transform: scale(1.04);
+    }
 
-        /* صفحه ۳: برگه طلاکاری شده آرزو */
-        .parchment {
-            background: #fdfaf2;
-            color: #2b1f14;
-            border-radius: 12px;
-            padding: 24px;
-            width: 100%;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            border: 6px double #c59b27;
-            position: relative;
-            background-image: 
-                radial-gradient(#c59b27 1px, transparent 1px),
-                linear-gradient(to bottom, transparent 38px, rgba(197, 155, 39, 0.35) 39px);
-            background-size: 30px 30px, 100% 40px;
-            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
-        }
+    .tour-caption {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: linear-gradient(to top, rgba(7, 13, 24, 0.95) 10%, rgba(7, 13, 24, 0.7) 60%, transparent);
+      padding: 24px 16px 16px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      text-align: center;
+      text-shadow: 0 2px 6px #000;
+      z-index: 3;
+    }
 
-        .parchment-header {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #7a5405;
-            margin-bottom: 20px;
-            text-align: center;
-            line-height: 1.6;
-        }
+    /* برگه طلاکوب عریضه */
+    .parchment {
+      background: linear-gradient(135deg, #1c2638 0%, #0d1726 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: 18px;
+      padding: 26px 20px;
+      margin: 16px 0 24px;
+      box-shadow: inset 0 0 35px rgba(242, 201, 76, 0.12), 0 8px 24px rgba(0,0,0,0.5);
+      position: relative;
+    }
 
-        .parchment-lines {
-            width: 100%;
-            background: transparent;
-            border: none;
-            outline: none;
-            font-size: 1.1rem;
-            line-height: 40px;
-            color: #1a2f26;
-            resize: none;
-            height: 165px;
-            direction: rtl;
-        }
+    .parchment::before {
+      content: "";
+      position: absolute;
+      top: 6px; bottom: 6px; left: 6px; right: 6px;
+      border: 1px dashed rgba(242, 201, 76, 0.4);
+      border-radius: 12px;
+      pointer-events: none;
+    }
 
-        /* انیمیشن تا خوردن و پرواز برگه */
-        .parchment.folding {
-            transform: scale(0.2) rotate(30deg) translateY(-250px);
-            opacity: 0;
-        }
+    textarea.wish-input {
+      width: 100%;
+      min-height: 150px;
+      background: rgba(7, 13, 24, 0.7);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 16px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.1rem;
+      line-height: 2;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.3s;
+    }
 
-        /* صفحه ۴: انیمیشن ورود به ضریح */
-        .shrine-scene {
-            width: 100%;
-            height: 380px;
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 0 35px rgba(223, 177, 91, 0.4);
-            border: 2px solid var(--gold);
-            background: #000;
-        }
+    textarea.wish-input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 15px rgba(242, 201, 76, 0.3);
+    }
 
-        .shrine-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transform: scale(1);
-            animation: zoomIntoShrine 5s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
+    /* انیمیشن نورانی ضریح */
+    .luminous-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle, rgba(255, 232, 158, 0.95) 0%, rgba(242, 201, 76, 0.8) 45%, rgba(7, 13, 24, 0.95) 90%);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.4s ease;
+    }
 
-        @keyframes zoomIntoShrine {
-            0% { transform: scale(1); filter: brightness(0.7); }
-            60% { transform: scale(1.35); filter: brightness(1); }
-            100% { transform: scale(1.5); filter: brightness(1.2); }
-        }
+    .luminous-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
 
-        .flying-letter {
-            position: absolute;
-            top: 70%;
-            left: 50%;
-            width: 45px;
-            height: 30px;
-            background: #fbf5e2;
-            border: 1px solid #c59b27;
-            box-shadow: 0 0 15px rgba(255, 235, 150, 0.9);
-            transform: translate(-50%, -50%) rotate(0deg);
-            animation: dropIntoShrine 3.5s forwards ease-in-out;
-            border-radius: 4px;
-        }
+    /* بخش حکمت و تمثال */
+    .imam-frame {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-primary);
+      box-shadow: 0 0 25px rgba(242, 201, 76, 0.6);
+      overflow: hidden;
+      background-color: #070d18;
+    }
 
-        @keyframes dropIntoShrine {
-            0% { top: 85%; transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
-            50% { top: 50%; transform: translate(-50%, -50%) scale(0.7) rotate(45deg); }
-            100% { top: 46%; transform: translate(-50%, -50%) scale(0.15) rotate(90deg); opacity: 0; }
-        }
+    .imam-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .spiritual-light {
-            position: absolute;
-            top: 40%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 160px;
-            height: 160px;
-            background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(223, 177, 91, 0.8) 40%, rgba(0, 255, 180, 0) 75%);
-            border-radius: 50%;
-            opacity: 0;
-            animation: lightAura 2.5s 2.8s forwards;
-            pointer-events: none;
-        }
+    .hadith-quote {
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      line-height: 2.2;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-right: 4px solid var(--gold-primary);
+      background: rgba(242, 201, 76, 0.06);
+      border-radius: 6px;
+    }
 
-        @keyframes lightAura {
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
-            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.4); }
-            100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.1); }
-        }
+    .hadith-trans {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.9;
+    }
 
-        /* صفحه ۵: پیام و پاسخ امام علی (ع) */
-        .response-box {
-            background: rgba(4, 31, 23, 0.85);
-            border: 2px solid var(--gold);
-            border-radius: 18px;
-            padding: 25px 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            margin-bottom: 20px;
-            width: 100%;
-        }
+    .hadith-commentary {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 3px solid var(--gold-deep);
+      line-height: 2;
+      text-align: justify;
+    }
 
-        .arabic-hadith {
-            color: var(--gold-light);
-            font-size: 1.3rem;
-            font-weight: 700;
-            line-height: 2;
-            margin-bottom: 15px;
-            text-shadow: 0 0 10px rgba(223, 177, 91, 0.4);
-        }
+    /* اشتراک گذاری */
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 10px;
+    }
 
-        .hadith-divider {
-            height: 1px;
-            background: linear-gradient(to right, transparent, var(--gold), transparent);
-            margin: 15px 0;
-        }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.2s;
+    }
 
-        .persian-meaning {
-            font-size: 1.05rem;
-            color: #ffffff;
-            line-height: 1.8;
-            margin-bottom: 15px;
-        }
+    .share-btn:hover { transform: translateY(-2px); }
+    .share-wa { background: #25D366; }
+    .share-bale { background: #00a499; }
+    .share-rubika { background: #7b1fa2; }
+    .share-eitaa { background: #e65100; }
 
-        .tafsir-box {
-            background: rgba(223, 177, 91, 0.1);
-            border-right: 4px solid var(--gold);
-            padding: 12px 14px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: #ffe8b5;
-            line-height: 1.8;
-            text-align: right;
-            margin-bottom: 15px;
-        }
+    /* کارت اطلاعات مدرسه */
+    .school-card {
+      background: rgba(10, 20, 36, 0.95);
+      border: 2px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: right;
+      margin-top: 20px;
+    }
 
-        .imam-advice {
-            font-size: 0.95rem;
-            line-height: 1.8;
-            color: #d1fae5;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px dashed rgba(16, 185, 129, 0.4);
-            border-radius: 10px;
-            padding: 12px;
-            margin-top: 15px;
-        }
+    .school-img-wrap {
+      width: 100%;
+      height: 240px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-gold);
+    }
 
-        /* صفحه ۶: اطلاعات مدرسه اوتیسم */
-        .school-card {
-            background: #ffffff;
-            color: #1a2f26;
-            border-radius: 20px;
-            padding: 24px;
-            width: 100%;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
-            border: 3px solid var(--gold);
-            text-align: center;
-        }
+    .school-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .school-img-placeholder {
-            width: 100%;
-            height: 170px;
-            background: #e2e8f0;
-            border-radius: 12px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #64748b;
-            font-weight: 700;
-            overflow: hidden;
-            border: 1px solid #cbd5e1;
-        }
+    .bank-box {
+      background: rgba(242, 201, 76, 0.08);
+      border: 1px dashed var(--gold-primary);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      direction: ltr;
+      text-align: center;
+      font-family: monospace, Tahoma;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
 
-        .school-img-placeholder img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+    .bank-row {
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      direction: rtl;
+      font-family: var(--font-family);
+      font-size: 1rem;
+    }
 
-        .school-title {
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: #0b3d2e;
-            margin-bottom: 10px;
-        }
+    .bank-value {
+      font-family: monospace;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #fff;
+      direction: ltr;
+    }
 
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px dashed #e2e8f0;
-            font-size: 0.95rem;
-        }
-
-        .info-label {
-            color: #64748b;
-            font-weight: 600;
-        }
-
-        .info-value {
-            font-weight: 800;
-            color: #0f172a;
-            direction: ltr;
-        }
-
-        .copy-btn {
-            background: #e6f4ea;
-            color: #0b3d2e;
-            border: 1px solid #0b3d2e;
-            border-radius: 6px;
-            padding: 3px 8px;
-            font-size: 0.75rem;
-            cursor: pointer;
-            margin-right: 6px;
-        }
-
-        .contact-btns {
-            display: flex;
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .btn-chat {
-            flex: 1;
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-decoration: none;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-bale { background: #1f9453; }
-        .btn-wa { background: #25d366; }
-    </style>
+    .notice-box {
+      background: rgba(255, 152, 0, 0.15);
+      border-right: 4px solid #ff9800;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #ffe0b2;
+      margin: 14px 0;
+      line-height: 1.8;
+      text-align: right;
+    }
+  </style>
 </head>
 <body>
 
-<div class="stars-bg"></div>
+  <!-- لایه انفجار نورانی ضریح -->
+  <div id="luminousOverlay" class="luminous-overlay">
+    <div style="text-align:center; color:#070d18;">
+      <h2 style="font-size: 2.2rem; color:#070d18; text-shadow:none;">یا علی مدد</h2>
+      <p style="font-size: 1.3rem; color:#1c2d48; font-weight:700;">عرض ارادت شما به پیشگاه مولا ارسال شد...</p>
+    </div>
+  </div>
 
-<div class="container">
-    <!-- صفحه ۱: خوش‌آمدگویی و تبریک روز پدر/مرد -->
-    <div id="screen-welcome" class="screen active">
-        <h1 class="header-title">میلاد مولود کعبه مبارک</h1>
-        <p class="header-subtitle">فرخنده روز پدر و تجلیل از مقام والای مردان آسمانی</p>
+  <div class="container">
 
-        <div class="cards-wrapper">
-            <!-- کادر تبریک پدر -->
-            <div class="greeting-card">
-                <span class="card-badge">مقام شامخ پدر</span>
-                <p class="card-text">
-                    پیامبر رحمت (ص) فرمودند: <strong>«حقّ پدر بر فرزند این است که او را در طول زندگی اطاعت کند و نامش را به نیکی ببرد؛ چرا که خشنودی خداوند در گرو خشنودی پدر است.»</strong> ای تکیه‌گاه محکم روزگار، روزت خجسته باد.
-                </p>
-                <button class="btn-gold" onclick="startSpiritualJourney('پدر')">
-                    ✨ ثبت آرزو و نجوا با مولا علی (ع)
-                </button>
-            </div>
-
-            <!-- کادر تبریک مرد -->
-            <div class="greeting-card">
-                <span class="card-badge">همت و وقار مرد</span>
-                <p class="card-text">
-                    امیرالمؤمنین علی (ع) می‌فرمایند: <strong>«شرفِ مرد به همّت والای اوست و ارزشش به اندازه‌ی پاکیِ نیت و تلاش او.»</strong> سلام بر گام‌های استوار و دست‌های پاکی که تکیه‌گاه خانواده و جامعه‌اند.
-                </p>
-                <button class="btn-gold" onclick="startSpiritualJourney('مرد')">
-                    ✨ ثبت دل‌نوشته و توسل به امیرالمؤمنین
-                </button>
-            </div>
-        </div>
+    <!-- بخش ۱: کارت آغازین ادغامی تبریک روز پدر و روز مرد -->
+    <div id="stepWelcome" class="card">
+      <div style="font-size: 3rem; margin-bottom: 10px;">🌟</div>
+      <h1>میلاد باسعادت مظهر جوانمردی، عدل و کرامت<br>امیرالمؤمنین علی بن ابی‌طالب (ع) مبارک باد</h1>
+      <div style="margin: 20px 0; padding: 18px; background: rgba(242, 201, 76, 0.08); border-radius: 14px; border: 1px solid rgba(242, 201, 76, 0.25);">
+        <p style="color: var(--gold-light); font-size: 1.25rem; font-weight: 600; margin-bottom: 10px;">
+          تبریک صمیمانه به قامت استوار مردان غیور و پدران دلسوز
+        </p>
+        <p style="line-height: 2;">
+          روز مرد، تجلی ایستادگی و عزت، و روز پدر، نماد ایثار بی‌کران و پناه بی‌پایان خانواده گرامی باد. 
+          به همین مناسبت خجسته، دل را از غبار دغدغه‌ها بزداییم و در سفری معنوی، میهمان آستان مقدس مولای متقیان گردیم.
+        </p>
+      </div>
+      <p style="font-size: 1.15rem; color: #fff;">
+        چند لحظه کوتاه با ما همراه شوید تا زنگار از دل بشویید و بزرگ‌ترین خواسته‌تان را در پیشگاه عدالت بنویسید.
+      </p>
+      <button class="btn" onclick="startMeditation()" style="font-size: 1.25rem; padding: 16px 36px; margin-top: 14px;">
+        ورود به خلوتگاه معنوی و آرامش دل
+      </button>
     </div>
 
-    <!-- صفحه ۲: مراقبه و شمارش معکوس -->
-    <div id="screen-countdown" class="screen">
-        <h2 style="color: var(--gold); margin-bottom: 10px;">آرامش جان و دل</h2>
-        <p style="opacity: 0.8; font-size: 0.9rem;">لحظاتی در آرامش نیت کن و دل به ایوان نجف بسپار...</p>
-        
-        <div class="countdown-circle" id="countdown-num">5</div>
-        <div class="meditation-quote" id="meditation-text">چشمانت را ببند، نفس عمیق بکش و ذهنت را از هر غمی رها کن...</div>
+    <!-- بخش ۲: شمارش معکوس آرام و عبارات مراقبه -->
+    <div id="stepMeditation" class="card hidden">
+      <h2>آماده‌سازی جان و صفای باطن</h2>
+      <div class="meditation-box">
+        <div id="countdownNum" class="countdown-number">۵</div>
+        <div id="meditationPhrase" class="meditation-text">چشمانتان را به آرامی ببندید... نفس عمیقی بکشید و تمام خستگی‌ها و دغدغه‌های روزمره را رها کنید.</div>
+      </div>
+      <p style="font-size: 0.95rem; color: var(--gold-deep); margin-top: 15px;">در حال گشودن دروازه‌های بارگاه نورانی...</p>
     </div>
 
-    <!-- صفحه ۳: نوشتن آرزو روی برگه طلاکاری شده -->
-    <div id="screen-wish" class="screen">
-        <div class="parchment" id="parchment-sheet">
-            <div class="parchment-header">
-                بزرگ‌ترین خواسته‌ات را از مولا علی (ع) بخواه...
-            </div>
-            <textarea class="parchment-lines" id="wish-input" placeholder="یا امیرالمؤمنین! در این روز پربرکت، نیت و آرزویم این است که..."></textarea>
-        </div>
+    <!-- بخش ۳: تور تصویری ۴ مرحله‌ای بارگاه -->
+    <div id="stepTour" class="card hidden" style="padding: 16px;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 12px;">مشرف شدن به آستان مقدس نجف اشرف</h2>
+      <div class="tour-frame">
+        <img id="tourImg" class="tour-img active" src="gate.jpg" alt="حرم مطهر" onerror="handleImgError(this)">
+        <div id="tourCaption" class="tour-caption">با قلبی سرشار از پاکی به دیدارت آمده‌ام، یا علی</div>
+      </div>
+      <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 6px;">در حریم باصفای مولا با پای دل قدم بگذارید...</p>
+    </div>
 
-        <button class="btn-gold" style="margin-top: 25px;" onclick="sendWishToShrine()">
-            🕊️ ارسال نیت به محضر پدر امت، حضرت علی (ع)
+    <!-- بخش ۴: برگه طلاکوب عریضه و دل‌نوشته -->
+    <div id="stepWish" class="card hidden">
+      <h2>نجوا با پیشوای جوانمردان</h2>
+      <p style="font-size: 1.1rem; color: var(--gold-light);">اکنون که در زلال آرامش آستانش قرار گرفته‌اید:</p>
+      
+      <div class="parchment">
+        <h3 style="color: var(--gold-primary); margin-bottom: 12px; font-size: 1.3rem;">بزرگ‌ترین خواسته‌ات را از مولا علی بخواه</h3>
+        <textarea id="userWish" class="wish-input" placeholder="یا علی! نیت پاک و آرزوی دلت را در اینجا بنویس... دغدغه‌ای برای آینده، سلامتی خانواده، گشایش در کارها یا آرامش درون..."></textarea>
+      </div>
+
+      <button class="btn" onclick="submitWish()" style="font-size: 1.25rem; padding: 15px 38px;">
+        ✨ ارسال برای حضرت علی (ع) ✨
+      </button>
+    </div>
+
+    <!-- بخش ۵: تجلی نور، کلام مولا و دعوت به همدلی -->
+    <div id="stepResponse" class="card hidden">
+      <div class="imam-frame">
+        <img src="imam-ali.jpg" alt="تمثال نورانی مولا علی" onerror="handleImgError(this)">
+      </div>
+      <h2>پیام معنوی و نوید گشایش</h2>
+
+      <div style="background: rgba(7, 13, 24, 0.7); border: 1px solid var(--border-gold); border-radius: 14px; padding: 20px; margin: 18px 0; text-align: right;">
+        <div id="hadithArabic" class="hadith-quote"></div>
+        <div id="hadithPersian" class="hadith-trans"></div>
+        <div id="hadithCommentary" class="hadith-commentary"></div>
+      </div>
+
+      <!-- دعوت برای کمک به مدرسه یاور -->
+      <div style="background: linear-gradient(135deg, rgba(242, 201, 76, 0.12), rgba(7, 13, 24, 0.85)); border: 1px solid var(--gold-primary); border-radius: 16px; padding: 22px; margin: 24px 0;">
+        <h3 style="color: var(--gold-light); margin-bottom: 10px;">دعوت به پویش کرامت و همدلی</h3>
+        <p style="line-height: 2; text-align: justify; font-size: 1.05rem;">
+          مدرسه دولتی استثنایی اوتیسم <strong>«یاور»</strong> صمیمانه از شما خیرین ارجمند، پدران گرانقدر و نیک‌اندیشان دعوت می‌نماید در صورتی که تمایل دارید، به شکرانه این روز نورانی و در قالب نذر فرهنگی یا احسان، با پرداخت هر مبلغ دلخواه در تأمین تجهیزات توانبخشی، ملزومات آموزشی و امکانات مورد نیاز کودکان نازنین طیف اوتیسم سهیم باشید.
+        </p>
+        <button class="btn" onclick="showSchoolInfo()" style="font-size: 1.15rem; margin-top: 10px;">
+          مشاهده مشخصات و شماره حساب مدرسه یاور
         </button>
+      </div>
+
+      <!-- دکمه‌های اشتراک‌گذاری -->
+      <p style="font-size: 1rem; color: var(--gold-light); margin-top: 15px;">این حس و حال معنوی و کار خیر را با برادران، پدران و دوستانتان به اشتراک بگذارید:</p>
+      <div class="share-row">
+        <a id="shareWa" href="#" target="_blank" class="share-btn share-wa">واتساپ</a>
+        <a id="shareBale" href="#" target="_blank" class="share-btn share-bale">بله</a>
+        <a id="shareRubika" href="#" target="_blank" class="share-btn share-rubika">روبیکا</a>
+        <a id="shareEitaa" href="#" target="_blank" class="share-btn share-eitaa">ایتا</a>
+      </div>
     </div>
 
-    <!-- صفحه ۴: انیمیشن پرواز آرزو و ورود به ضریح -->
-    <div id="screen-shrine" class="screen">
-        <h3 style="color: var(--gold); margin-bottom: 15px;">در حال تشرف به بارگاه ملکوتی نجف...</h3>
-        <div class="shrine-scene">
-            <!-- تصویر ضریح امام علی (ع) -->
-            <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1000&auto=format&fit=crop" class="shrine-img" alt="حرم مطهر">
-            <div class="flying-letter"></div>
-            <div class="spiritual-light"></div>
+    <!-- بخش ۶: مشخصات کامل مدرسه استثنایی اوتیسم یاور اهواز -->
+    <div id="stepSchool" class="card hidden">
+      <div class="school-img-wrap">
+        <img src="school.jpg" alt="مدرسه استثنایی اوتیسم یاور اهواز" onerror="handleImgError(this)">
+      </div>
+      <h2>مدرسه دولتی استثنایی کودکان طیف اُتیسم یاور (نور)</h2>
+      
+      <div class="school-card">
+        <div style="margin-bottom: 14px; font-size: 1.1rem;">
+          <strong>مدیریت محترم مدرسه:</strong> سرکار خانم معصومه ابراهیم پور رزاغ
         </div>
-    </div>
-
-    <!-- صفحه ۵: کلام مولا و تفسیر نیت -->
-    <div id="screen-response" class="screen">
-        <div class="response-box">
-            <div style="color: var(--gold); font-size: 0.85rem; margin-bottom: 10px;">پاسخی نورانی از کلام امیرالمؤمنین (ع) برای نیت شما:</div>
-            
-            <div class="arabic-hadith" id="hadith-arabic"></div>
-            <div class="hadith-divider"></div>
-            <div class="persian-meaning" id="hadith-persian"></div>
-            
-            <div class="tafsir-box" id="hadith-tafsir"></div>
-
-            <div class="imam-advice">
-                🌱 <strong>پیامی به رسم مهر و فتوت:</strong><br>
-                «برآورده شدن حاجات و گشایش درهای رحمت الهی در گرو دستگیری از بندگان پاک و معصوم خداست. اگر توانی داری، صدقه‌ای نیت کن و قدمی برای بچه‌های معصوم مدرسه بردار تا برکتش صدچندان به زندگیت بازگردد.»
-            </div>
+        <div style="margin-bottom: 14px; font-size: 1.1rem;">
+          <strong>شماره تماس مدیریت:</strong> <span style="direction:ltr; display:inline-block; font-family:monospace; font-weight:bold;">09120000000</span> <span style="color:var(--gold-deep); font-size:0.85rem;">(شماره نمونه - لطفاً شماره واقعی مدیریت جایگزین شود)</span>
         </div>
 
-        <button class="btn-gold" onclick="goToSchoolCard()">
-            🌸 همراهی در تجهیز مدرسه دولتی اوتیسم
-        </button>
-    </div>
-
-    <!-- صفحه ۶: مشخصات مدرسه دولتی اوتیسم -->
-    <div id="screen-school" class="screen">
-        <div class="school-card">
-            <!-- جای عکس یا لوگو سردر مدرسه -->
-            <div class="school-img-placeholder">
-                <span>[عکس سردر و محیط مدرسه دولتی اوتیسم]</span>
-            </div>
-
-            <h2 class="school-title">مدرسه دولتی اوتیسم</h2>
-            <p style="font-size: 0.85rem; color: #555; margin-bottom: 18px; line-height: 1.6;">
-                نذورات و هدایای شما مستقیماً صرف تهیه تجهیزات کاردرمانی، اتاق تاریک، ملزومات حسی-حرکتی و آموزش کودکان طیف اوتیسم خواهد شد.
-            </p>
-
-            <div class="info-row">
-                <span class="info-label">مدیر مدرسه:</span>
-                <span style="font-weight: 700; color: #111;">سرکار خانم / جناب آقای مدیر</span>
-            </div>
-
-            <div class="info-row">
-                <span class="info-label">شماره تماس پیگیری:</span>
-                <span class="info-value">09120000000</span>
-            </div>
-
-            <div class="info-row">
-                <span class="info-label">شماره کارت مدرسه:</span>
-                <div>
-                    <button class="copy-btn" onclick="copyText('6037990000000000')">کپی</button>
-                    <span class="info-value">۶۰۳۷-۹۹۰۰-۰۰۰۰-۰۰۰۰</span>
-                </div>
-            </div>
-
-            <div class="info-row">
-                <span class="info-label">شماره شبا (بانک ملی/مرکزی):</span>
-                <div>
-                    <button class="copy-btn" onclick="copyText('IR000000000000000000000000')">کپی</button>
-                    <span class="info-value" style="font-size: 0.8rem;">IR000000000000000000000000</span>
-                </div>
-            </div>
-
-            <div class="info-row">
-                <span class="info-label">شماره حساب:</span>
-                <span class="info-value">0100000000000</span>
-            </div>
-
-            <p style="font-size: 0.78rem; color: #777; margin-top: 15px;">
-                لطفاً تصویر فیش واریزی خود را جهت ثبت و شفاف‌سازی از طریق پیام‌رسان‌های زیر برای مدیر ارسال فرمایید:
-            </p>
-
-            <div class="contact-btns">
-                <a href="https://ble.ir/" target="_blank" class="btn-chat btn-bale">ارسال در بله</a>
-                <a href="https://wa.me/989120000000" target="_blank" class="btn-chat btn-wa">ارسال در واتساپ</a>
-            </div>
+        <div class="bank-box">
+          <div class="bank-row">
+            <span>شماره کارت مدرسه:</span>
+            <span class="bank-value">۶۰۳۷-۹۹۰۰-۰۰۰۰-۰۰۰۰</span>
+          </div>
+          <div class="bank-row">
+            <span>شماره حساب:</span>
+            <span class="bank-value">۰۱۰۰۰۰۰۰۰۰۰۰۰</span>
+          </div>
+          <div class="bank-row">
+            <span>شماره شبا (IBAN):</span>
+            <span class="bank-value">IR000000000000000000000000</span>
+          </div>
         </div>
+
+        <div class="notice-box">
+          📌 <strong>توجه نیکوکاران گرامی:</strong> لطفاً پس از انجام واریز، تصویر فیش واریزی خود را در پیام‌رسان‌ها برای مدیر محترم مدرسه ارسال بفرمایید تا در دفتر خیرین ثبت و صرف تجهیز کلاس‌های حسی-حرکتی گردد.
+        </div>
+
+        <div style="margin-top: 16px; line-height: 1.9; font-size: 1.05rem;">
+          <strong>نشانی مدرسه:</strong><br>
+          خوزستان - اهواز - کیانشهر - خیابان ایثار - خیابان شهادت - مدرسه دولتی استثنایی اوتیسم یاور (نور)
+        </div>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <button class="btn btn-secondary" onclick="backToWisdom()">بازگشت به حکمت معنوی</button>
+      </div>
     </div>
-</div>
 
-<script>
-    // بانک ۳۰ حکمت امیدبخش و الهام‌بخش از نهج‌البلاغه همراه با تعبیر و نصیحت
-    const wisdomQuotes = [
-        {
-            ar: "عِندَ تَنَاهِي الشِّدَّةِ تَكُونُ الفَرْجَةُ، وَ عِندَ تَضَايُقِ حَلَقِ البَلَاءِ يَكُونُ الرَّخَاءُ.",
-            fa: "چون سختی به نهایت خود رسد، گشایش پدید آید و هنگامی که حلقه‌های بلا تنگ شود، آسایش و آسودگی فرا رسد.",
-            tafsir: "✨ نیت شما در مسیر گشایش قرار دارد. ناامیدی را کنار بگذار؛ درست در لحظه‌ای که فکر می‌کنی درها بسته شده‌اند، دست رحمت خدا درهای بسته را باز خواهد کرد. با احسان و صدقه، فرج حاجتت را نزدیک‌تر کن."
-        },
-        {
-            ar: "اسْتَنْزِلُوا الرِّزْقَ بِالصَّدَقَةِ.",
-            fa: "روزیِ خود را با پرداخت صدقه و کمک به نیازمندان از آسمان فرود آورید.",
-            tafsir: "✨ کلید اجابت این خواسته در بخشش نهفته است. گاهی یک گره مالی یا روحی با شاد کردن دل یک کودک معصوم باز می‌شود. نذری کوچک ادا کن تا درهای خیر به سویت سرازیر شوند."
-        },
-        {
-            ar: "مَنْ أَصْلَحَ مَا بَيْنَهُ وَبَيْنَ اللَّهِ، أَصْلَحَ اللَّهُ مَا بَيْنَهُ وَبَيْنَ النَّاسِ.",
-            fa: "هر کس رابطه میان خود و خداوند را اصلاح کند، خدا رابطه او و مردم را سامان می‌بخشد.",
-            tafsir: "✨ دلهره‌ها و نگرانی‌ها را به خداوند بسپار. نیتت پاک است؛ اگر در مسیر راستی و دلجویی از اطرافیان قدم برداری، گره از کارت گشوده خواهد شد."
-        },
-        {
-            ar: "كُنْ فِي الْفِتْنَةِ كَابْنِ اللَّبُونِ، لَا ظَهْرٌ فَيُرْكَبَ، وَلَا ضَرْعٌ فَيُحْلَبَ.",
-            fa: "در آشوب‌ها چون شتر دو ساله باش؛ نه پشتی برای سواری دارد و نه پستانی برای دوشیده شدن.",
-            tafsir: "✨ در رسیدن به این مقصود از شتاب و درگیر شدن با حواشی بپرهیز. آرامش، صبوری و سکوت در این برهه بهترین سپر برای موفقیت شماست."
-        },
-        {
-            ar: "الصَّبْرُ صَبْرَانِ: صَبْرٌ عَلَى مَا تَكْرَهُ، وَصَبْرٌ عَمَّا تُحِبُّ.",
-            fa: "صبر بر دو گونه است: شکیبایی بر آنچه ناخوشایند توست، و خویشتن‌داری در برابر آنچه دوست داری و هوای نفس است.",
-            tafsir: "✨ آرزویت در چند قدمی توست؛ اما نیاز به شکیبایی هوشمندانه دارد. با طمأنینه گام بردار و عجله نکن که میوه صبر، شیرین‌ترین پاداش است."
-        },
-        {
-            ar: "أَفْضَلُ الْأَعْمَالِ مَا أَكْرَهْتَ نَفْسَكَ عَلَيْهِ.",
-            fa: "برترین کارها آن است که نفست را با همت بر انجام آن وادار سازی.",
-            tafsir: "✨ برای خواسته و هدفت همت کن. تنبلی و سستی را کنار بگذار؛ تو توانایی خلق زیباترین نتایج را داری اگر قدم اول را محکم برداری."
-        },
-        {
-            ar: "مَنْ كَفَّارَاتِ الذُّنُوبِ الْعِظَامِ: إِغَاثَةُ الْمَلْهُوفِ، وَالتَّنْفِيسُ عَنِ الْمَكْرُوبِ.",
-            fa: "از کفاره‌های گناهان بزرگ، به فریادِ درماندگان رسیدن و زدودن غم از دل اندوهگینان است.",
-            tafsir: "✨ اگر در دلت احساس سنگینی یا گرفتاری داری، دل‌خوشی بخشیدن به نیازمندان و حمایت از فرشتگان کوچک و ناتوان، تاریکی‌ها را محو و راه رسیدن به حاجت را هموار می‌سازد."
-        },
-        {
-            ar: "قَدْرُ الرَّجُلِ عَلَى قَدْرِ هِمَّتِهِ، وَصِدْقُهُ عَلَى قَدْرِ مُرُوءَتِهِ.",
-            fa: "منزلت و بزرگی مرد به اندازه همت اوست، و صداقتش به اندازه جوانمردی‌اش.",
-            tafsir: "✨ نیت تو نشان از بزرگی روحت دارد. به خودت و لطف خدا ایمان داشته باش؛ همت کن و مطمئن باش که پاسخ این حسن نیت را به زودی خواهی دید."
-        },
-        {
-            ar: "تَوَقَّوُا الْبَرْدَ فِي أَوَّلِهِ، وَتَلَقَّوْهُ فِي آخِرِهِ.",
-            fa: "از سرما در آغازش پرهیز کنید و در پایانش به پیشواز آن روید، که با تن‌ها همان می‌کند که با درختان می‌کند.",
-            tafsir: "✨ در امور خود هوشیار باش؛ زمان‌سنجی مهم‌ترین عامل برای برآورده شدن نیت توست. هر کاری فصلی دارد، هم‌اکنون هنگام کاشتن بذر نیکی است."
-        },
-        {
-            ar: "الظَّفَرُ بِالْحَزْمِ، وَالْحَزْمُ بِإِجَالَةِ الرَّأْيِ.",
-            fa: "پیروزی در گرو دوراندیشی است، و دوراندیشی در گرو اندیشه و مشورت دقیق.",
-            tafsir: "✨ نیتت برآورده خواهد شد، به شرط آنکه با اهل تجربه مشورت کنی و تصمیم ناگهانی نگیری. راه روشن است، با چشم باز حرکت کن."
-        },
-        {
-            ar: "لَا تَسْتَحِ مِنْ إِعْطَاءِ الْقَلِيلِ، فَإِنَّ الْحِرْمَانَ أَقَلُّ مِنْهُ.",
-            fa: "از بخشش اندک شرم مدار، زیرا محروم ساختن از آن هم کمتر و ناچیزتر است.",
-            tafsir: "✨ گشایش این کار به گره‌گشایی تو از دیگران پیوند خورده است؛ حتی اگر کمکی کوچک در توانت هست دریغ مکن، چرا که برکت خدا در خلوص نیت‌های کوچک نهفته است."
-        },
-        {
-            ar: "مَا فَاتَكَ لَمْ يَكُنْ لَكَ، وَمَا كَانَ لَكَ سَيَأْتِيكَ.",
-            fa: "آنچه از دستت رفت هرگز سهم تو نبوده، و آنچه مقدّر و برای تو باشد بی‌گمان به تو خواهد رسید.",
-            tafsir: "✨ غصه گذشته را نخور و دلت را محزون نکن. تقدیری سرشار از آرامش در پیش روی توست؛ دل به حکمت الهی بسپار و به آینده امیدوار باش."
-        },
-        {
-            ar: "إِذَا أَمْلَقْتُمْ فَتَاجِرُوا اللَّهَ بِالصَّدَقَةِ.",
-            fa: "هرگاه تهیدست یا گرفتار شدید، با پرداخت صدقه با خداوند معامله کنید.",
-            tafsir: "✨ با خداوند وارد معامله پرخیر شو! هرگاه خواسته‌ای بزرگ داری، سهمی از دارایی‌ات را به مدرسه‌ای، کودکی یا نیازمندی ببخش تا معجزه پروردگار را در زندگی به تماشا بنشینی."
-        },
-        {
-            ar: "رُبَّ مَفْتُونٍ بِحُسْنِ الْقَوْلِ فِيهِ.",
-            fa: "بسا کسانی که با ستایشِ نیک دیگران فریفته و مغرور می‌شوند.",
-            tafsir: "✨ تواضع را سرلوحه کن. در خلوت خود با پروردگار بمان و این آرزو را بدون خودنمایی پیگیری نما تا به سلامت به سرمنزل مقصود برسی."
-        },
-        {
-            ar: "مَا أَضْمَرَ أَحَدٌ شَيْئاً إِلَّا ظَهَرَ فِي فَلَتَاتِ لِسَانِهِ وَصَفَحَاتِ وَجْهِهِ.",
-            fa: "هیچ‌کس چیزی را در دل پنهان نکرد مگر اینکه در لغزش‌های زبان و سیمایش پدیدار گشت.",
-            tafsir: "✨ نیت پاکت بر پیشانی‌ات پیداست. صداقت قلبی‌ات بزرگ‌ترین شفیع تو نزد خداوند است؛ به زودی ثمره این پاکی را دریافت خواهی کرد."
-        },
-        {
-            ar: "الْغِنَى فِي الْغُرْبَةِ وَطَنٌ، وَالْفَقْرُ فِي الْوَطَنِ غُرْبَةٌ.",
-            fa: "توانگری و بی‌نیازی در غربت چون وطن است، و فقر و ناداری در زادگاه خویش چون غربت.",
-            tafsir: "✨ به دارایی‌های باطنی و قلبی‌ات تکیه کن. عزت نفس و استغنای روحی داشته باش؛ رزقی غیرمنتظره به سوی تو در حرکت است."
-        },
-        {
-            ar: "فَقْدُ الْأَحِبَّةِ غُرْبَةٌ.",
-            fa: "از دست دادن دوستان و عزیزان، غربت و تنهایی است.",
-            tafsir: "✨ قدر پدر، مادر و خانواده را بدان و دل آنان را شاد دار. برکت این آرزو در دعای خیری است که از پدر یا مادری برایت به آسمان برمی‌خیزد."
-        },
-        {
-            ar: "مَنْ لَانَتْ عَرِيكَتُهُ وَجَبَتْ مَحَبَّتُهُ.",
-            fa: "هر کس نرم‌خو، مهربان و سازگار باشد، دوستی و محبتش بر دل‌ها واجب می‌گردد.",
-            tafsir: "✨ اخلاق نیکو و لبخند پرمهر کلید حل مشکل توست. با اطرافیانت مدارا کن تا سختی‌ها به نرمی مبدل گردند."
-        },
-        {
-            ar: "أَعْجَزُ النَّاسِ مَنْ عَجَزَ عَنِ اكْتِسَابِ الْإِخْوَانِ.",
-            fa: "ناتوان‌ترین مردم کسی است که در به دست آوردن دوستانِ پاک ناتوان باشد.",
-            tafsir: "✨ تنهایی جلو نرو؛ از یاران همدل و مؤمن کمک بگیر. همراهی با جمع‌های نیکوکارانه مایه آرامش و عزت تو خواهد بود."
-        },
-        {
-            ar: "احْذَرُوا نِفَارَ النِّعَمِ، فَمَا كُلُّ شَارِدٍ بِمَرْدُودٍ.",
-            fa: "از فرار نعمت‌ها بترسید، زیرا هر رمیده‌ای بازنمی‌گردد.",
-            tafsir: "✨ شکر نعمت‌های کنونی‌ات را به جای آور؛ با شکرگزاری عملی و یاری رساندن به انسان‌های دردمند، نعمت‌هایت پایدار و خواسته‌ات مستجاب خواهد شد."
-        },
-        {
-            ar: "الرِّزْقُ رِزْقَانِ: رِزْقٌ تَطْلُبُهُ، وَرِزْقٌ يَطْلُبُكَ.",
-            fa: "روزی دو گونه است: روزی‌ای که تو در پی آنی، و روزی‌ای که آن در جست‌وجوی توست و به تو خواهد رسید.",
-            tafsir: "✨ دل‌آرام باش؛ سهمی که برایت در دفتر آفرینش نوشته شده قطعی است و به تو خواهد رسید. تلاش کن اما بی‌تابی نکن."
-        },
-        {
-            ar: "إِذَا قَدَرْتَ عَلَى عَدُوِّكَ فَاجْعَلِ الْعَفْوَ عَنْهُ شُكْراً لِلْقُدْرَةِ عَلَيْهِ.",
-            fa: "هرگاه بر دشمن یا مخالف خویش پیروز شدی، گذشت از او را شکرانه توانایی‌ات قرار ده.",
-            tafsir: "✨ کینه‌ها را از دلت بیرون بریز و ببخش. بزرگی در بخشش است؛ گذشتِ تو، راه را برای بخشش و عنایت خاص الهی باز خواهد کرد."
-        },
-        {
-            ar: "لَا خَيْرَ فِي الصَّمْتِ عَنِ الْحُكْمِ، كَمَا أَنَّهُ لَا خَيْرَ فِي الْقَوْلِ بِالْجَهْلِ.",
-            fa: "در سکوتِ از سخن حکمت‌آمیز خیری نیست، همان‌گونه که در سخن گفتنِ از روی نادانی خیری وجود ندارد.",
-            tafsir: "✨ حق‌گو و شجاع باش. در تصمیمت ثابت‌قدم بمان و اگر در این راه سخن حقی داری با متانت بر زبان بیاور."
-        },
-        {
-            ar: "مَا خَابَ مَنِ اسْتَخَارَ، وَلَا نَدِمَ مَنِ اسْتَشَارَ.",
-            fa: "آن کس که از خدا طلب خیر کرد ناامید نشد، و آن که مشورت نمود پشیمان نگشت.",
-            tafsir: "✨ خیرخواهی خداوند شامل حالت شده است. این نیت مبارک است؛ دل به دریا بزن و با توکل شروع کن."
-        },
-        {
-            ar: "يَوْمُ الْعَدْلِ عَلَى الظَّالِمِ أَشَدُّ مِنْ يَوْمِ الْجَوْرِ عَلَى الْمَظْلُومِ.",
-            fa: "روز دادگری برای ستمکار، بسیار سخت‌تر از روز ستم برای مظلوم است.",
-            tafsir: "✨ نگران حق از دست‌رفته یا قضاوت نادرست دیگران نباش؛ عدالت الهی جاری است و حق به زودی به صاحب حق خواهد رسید."
-        },
-        {
-            ar: "أَحْسِنْ كَمَا أَحْسَنَ اللَّهُ إِلَيْكَ.",
-            fa: "نیکی کن همان‌گونه که خداوند به تو نیکی کرده است.",
-            tafsir: "✨ شکرانه سلامتی و نعمت‌هایی که داری، دستگیری از کودکان ناتوان و نیازمند است. این نیکی خالصانه بزرگ‌ترین گره‌گشای تقدیر تو خواهد بود."
-        },
-        {
-            ar: "سَلْ عَنِ الرَّفِيقِ قَبْلَ الطَّرِيقِ، وَعَنِ الْجَارِ قَبْلَ الدَّارِ.",
-            fa: "پیش از پیمودن راه از همسفر بپرس، و پیش از گزینش خانه از همسایه جویا شو.",
-            tafsir: "✨ همراهان راه زندگی و کار خود را با دقت انتخاب کن؛ همنشینی با انسان‌های پاک‌طینت باعث هم‌افزایی تو در رسیدن به مقصود خواهد شد."
-        },
-        {
-            ar: "طُوبَى لِمَنْ ذَكَرَ الْمَعَادَ، وَعَمِلَ لِلْحِسَابِ، وَقَنِعَ بِالْكَفَافِ.",
-            fa: "خوشا به حال کسی که یاد قیامت در دل دارد، برای روز حساب کار می‌کند و به اندازه‌ی نیاز خرسند است.",
-            tafsir: "✨ قلب آرام و قناعت، ثروتی زوال‌ناپذیر است. قدر آرامش درونی‌ات را بدان؛ نیتت قرین خیر و عافیت است."
-        },
-        {
-            ar: "مَنْ أَحَبَّنَا أَهْلَ الْبَيْتِ فَلْيَسْتَعِدَّ لِلْبَلَاءِ جِلْبَاباً.",
-            fa: "هر که ما اهل‌بیت را دوست دارد، باید جامه‌ای از شکیبایی در برابر آزمون‌ها بر تن کند.",
-            tafsir: "✨ این فراز و نشیب‌ها برای صیقل دادن روح توست. دلگرم باش که مولا حواسش به دل‌های مشتاق هست و دستت را رها نخواهد کرد."
-        },
-        {
-            ar: "الْحَمْدُ لِلَّهِ الَّذِي لَا يَخِيبُ مَنْ دَعَاهُ، وَلَا يَنْقَطِعُ رَجَاءُ مَنْ رَجَاهُ.",
-            fa: "ستایش خدایی را که هیچ دعا‌کننده‌ای را ناامید نمی‌سازد و امیدِ هیچ امیدوار به درگاهش بریده نمی‌شود.",
-            tafsir: "✨ نیت تو مستجاب و قرین درگاه احدیت است. با دلی روشن، شادمان باش و امیدت را محکم‌تر کن که مژده‌ای خوش در راه داری."
-        }
-    ];
+  </div>
 
+  <script>
+    // تنظیم خودکار لینک‌های اشتراک‌گذاری
+    function initShareLinks() {
+      const shareUrl = encodeURIComponent(window.location.href);
+      const shareText = encodeURIComponent("تبریک روز مرد و پدر همراه با خلوت معنوی آستان امیرالمؤمنین (ع) و پویش مهر کودکان اوتیسم:");
+      
+      document.getElementById('shareWa').href = `https://api.whatsapp.com/send?text=${shareText}%20${shareUrl}`;
+      document.getElementById('shareBale').href = `https://ble.ir/share/url?url=${shareUrl}&text=${shareText}`;
+      document.getElementById('shareRubika').href = `https://rubika.ir/share?text=${shareText}%20${shareUrl}`;
+      document.getElementById('shareEitaa').href = `https://eitaa.com/share/url?url=${shareUrl}&text=${shareText}`;
+    }
+    initShareLinks();
+
+    // مدیریت خطای تصاویر محلی گیت‌هاب
+    function handleImgError(img) {
+      img.style.background = '#14233c';
+      img.alt = 'تصویر بارگذاری نشد (بررسی کنید فایل در گیت‌هاب قرار گرفته باشد)';
+    }
+
+    // ۱. فرآیند مراقبه و شمارش معکوس آرام
     const meditationSteps = [
-        { num: 5, text: "چشمانت را ببند، نفسی عمیق بکش و ذهنت را از هر دغدغه و اندوهی رها کن..." },
-        { num: 4, text: "تصور کن در نسیم سحرگاهی ایوان طلای نجف، باران رحمت الهی بر دلت می‌بارد..." },
-        { num: 3, text: "تمام دردهای روزگار و خستگی‌های راه را به مولای جوانمردان و پدر یتیمان بسپار..." },
-        { num: 2, text: "قلبت را از هر کینه، اضطراب و قضاوت خالی کن؛ نوری سبز درونت می‌تابد..." },
-        { num: 1, text: "حالا با روحی آرام، زلال و سرشار از امید، لب به نجوا بگشای..." }
+      { num: "۵", text: "چشمانتان را به آرامی ببندید... نفس عمیقی بکشید و تمام خستگی‌ها، اضطراب‌ها و دغدغه‌های روزمره را از سینه بیرون دهید." },
+      { num: "۴", text: "به صدای درون و آرامش قلبتان گوش بسپارید... شما تکیه‌گاهی استوار و پرتلاشید؛ این دقایق فرصتی برای صفای روح و جان است." },
+      { num: "۳", text: "تمام تعلقات مادی را لحظه‌ای کنار بنهید... جان را آماده ورود به حرم پیشوایی کنید که نامش گشاینده دل‌های تنگ است." },
+      { num: "۲", text: "دلتان را به انوار ملکوتی پیوند بزنید... پروردگارا، با قلبی زلال و دستانی خالی به آستان ولیّ تو رو آورده‌ایم." },
+      { num: "۱", text: "آرامش کامل بر وجودتان حاکم شد... درهای آستان گشوده شد، با پای دل وارد حریم نورانی نجف اشرف شوید." }
     ];
 
-    function showScreen(screenId) {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(screenId).classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    function startMeditation() {
+      document.getElementById('stepWelcome').classList.add('hidden');
+      document.getElementById('stepMeditation').classList.remove('hidden');
+
+      let currentStep = 0;
+      const numElem = document.getElementById('countdownNum');
+      const textElem = document.getElementById('meditationPhrase');
+
+      // اجرای نخستین گام
+      numElem.textContent = meditationSteps[0].num;
+      textElem.textContent = meditationSteps[0].text;
+
+      // افزایش فاصله هر مرحله به ۵.۵ ثانیه برای خوانایی کامل
+      const interval = setInterval(() => {
+        currentStep++;
+        if (currentStep < meditationSteps.length) {
+          numElem.textContent = meditationSteps[currentStep].num;
+          textElem.textContent = meditationSteps[currentStep].text;
+        } else {
+          clearInterval(interval);
+          startShrineTour();
+        }
+      }, 5500);
     }
 
-    function startSpiritualJourney(type) {
-        showScreen('screen-countdown');
-        let currentStep = 0;
+    // ۲. اسلاید و تور تصویری بارگاه
+    const tourSlides = [
+      { img: 'gate.jpg', caption: 'با قلبی سرشار از پاکی به دیدارت آمده‌ام، یا علی' },
+      { img: 'courtyard.jpg', caption: 'قدم‌به‌قدم نزدیک‌تر به حریم امن و مهربانی‌ات' },
+      { img: 'shrine.jpg', caption: 'سلام بر تو ای پیشوای عدالت و پناه دل‌شکستگان' },
+      { img: 'close-shrine.jpg', caption: 'در خلوت ضریح نورانی‌ات، دل را به ضیافت آرامش می‌سپارم' }
+    ];
 
-        function runCountdown() {
-            if (currentStep < meditationSteps.length) {
-                const step = meditationSteps[currentStep];
-                document.getElementById('countdown-num').innerText = step.num;
-                document.getElementById('meditation-text').innerText = step.text;
-                currentStep++;
-                setTimeout(runCountdown, 2200);
-            } else {
-                showScreen('screen-wish');
-            }
-        }
+    function startShrineTour() {
+      document.getElementById('stepMeditation').classList.add('hidden');
+      document.getElementById('stepTour').classList.remove('hidden');
 
-        runCountdown();
-    }
+      const tourImg = document.getElementById('tourImg');
+      const tourCaption = document.getElementById('tourCaption');
+      let slideIdx = 0;
 
-    function sendWishToShrine() {
-        const wish = document.getElementById('wish-input').value.trim();
-        if (!wish) {
-            alert('لطفاً چند کلمه‌ای از آرزو و نیت دلنشین خود بنویسید...');
-            return;
-        }
-
-        // افکت تا خوردن برگه
-        const sheet = document.getElementById('parchment-sheet');
-        sheet.classList.add('folding');
-
+      function showSlide(index) {
+        tourImg.classList.remove('active');
         setTimeout(() => {
-            showScreen('screen-shrine');
+          tourImg.src = tourSlides[index].img;
+          tourCaption.textContent = tourSlides[index].caption;
+          tourImg.classList.add('active');
+        }, 400);
+      }
 
-            // انتخاب تصادفی یک حکمت از بین ۳۰ حکمت
-            const randomIndex = Math.floor(Math.random() * wisdomQuotes.length);
-            const chosen = wisdomQuotes[randomIndex];
+      showSlide(0);
 
-            document.getElementById('hadith-arabic').innerText = chosen.ar;
-            document.getElementById('hadith-persian').innerText = chosen.fa;
-            document.getElementById('hadith-tafsir').innerText = chosen.tafsir;
-
-            // پس از نمایش حرم و انیمیشن پرواز نامه، ورود به صفحه کلام مولا
-            setTimeout(() => {
-                showScreen('screen-response');
-            }, 5500);
-
-        }, 900);
+      // هر تصویر ۳.۵ تا ۴ ثانیه می‌ماند و تصویر بعدی نمایان می‌شود
+      const tourInterval = setInterval(() => {
+        slideIdx++;
+        if (slideIdx < tourSlides.length) {
+          showSlide(slideIdx);
+        } else {
+          clearInterval(tourInterval);
+          setTimeout(() => {
+            document.getElementById('stepTour').classList.add('hidden');
+            document.getElementById('stepWish').classList.remove('hidden');
+          }, 4000);
+        }
+      }, 3800);
     }
 
-    function goToSchoolCard() {
-        showScreen('screen-school');
-    }
-
-    function copyText(text) {
-        navigator.clipboard.writeText(text).then(() => {
-            alert('شماره با موفقیت کپی شد: ' + text);
-        }).catch(err => {
-            alert('خطا در کپی! لطفا دستی کپی کنید.');
-        });
-    }
-</script>
-</body>
-</html>
+    // ۳. بانک ۳۰ حکمت معتبر از کلام امیرالمؤمنین (ع) با تفاسیر تربیتی
+    const wisdomBank = [
+      {
+        arabic: "سُوسُوا إِيمَانَكُمْ بِالصَّدَقَةِ، وَحَصِّنُوا أَمْوَالَكُمْ بِالزَّكَاةِ، وَادْفَعُوا أَمْوَاجَ الْبَلَاءِ بِالدُّعَاءِ.",
+        persian: "ایمان خود را با صدقه و بخشش پایدار سازید، اموالتان را با زکات نگاه دارید و امواج بلا را با دعا برانید.",
+        commentary: "تفسیر معرفتی: این کلام شریف یادآور می‌شود که انفاق و حمایت از درماندگان، حصاری از امنیت روحی و برکت پیرامون زندگی پدید می‌آورد. گشودن گره‌ای از فرشتگان مظلوم اوتیسم، جلوه‌ای درخشان از این احسان است که آرامش‌بخش خانه و خانواده خواهد بود."
+      },
+      {
+        arabic: "مَنْ أَصْلَحَ مَا بَيْنَهُ وَبَيْنَ اللَّهِ أَصْلَحَ اللَّهُ مَا بَيْنَهُ وَبَيْنَ النَّاسِ.",
+        persian: "هر کس رابطه خود را با خدا اصلاح کند، خداوند رابطه او را با مردم نیکو و اصلاح خواهد نمود.",
+        commentary: "تفسیر معرفتی: اخلاص در نیت و خدمت خالصانه به خلق، دل‌ها را به یکدیگر نزدیک می‌سازد. دستگیری از کودکانی که نیازمند توجه و مهر ما هستند، گامی صادقانه در جلب رضایت الهی و گشایش امور است."
+      },
+      {
+        arabic: "أَحْسِنْ كَمَا تُحِبُّ أَنْ يُحْسَنَ إِلَيْكَ.",
+        persian: "نیکی کن همان‌گونه که دوست داری به تو نیکی شود.",
+        commentary: "تفسیر معرفتی: قانون جهان بر پایه بازتاب عمل استوار است. مهربانی و یاری‌رسانی در روزهای سختی به فرزندان معصوم، بذر نیکی‌هایی است که در لحظات سرنوشت‌ساز به یاری انسان خواهد آمد."
+      },
+      {
+        arabic: "أَفْضَلُ الْجُودِ بُذْلُ الْمَوْجُودِ.",
+        persian: "برترین بخشندگی، ایثار و بخشش آن چیزی است که نزد انسان حاضر و میسر است.",
+        commentary: "تفسیر معرفتی: بخشش تنها به مبالغ بزرگ نیست؛ بلکه هر قدم و هر سهمی از توان، اگر برخاسته از اخلاص باشد، جلوه کرامت است. حمایت از تجهیز آموزشی یک مرکز استثنایی ولو به قدر اندک، نزد خدا بزرگ است."
+      },
+      {
+        arabic: "مَا اسْتُنْزِلَتِ الرَّحْمَةُ بِمِثْلِ الْجُودِ.",
+        persian: "رحمت الهی با چیزی همانند بخشش و دستگیری فرو نمی‌بارد.",
+        commentary: "تفسیر معرفتی: درهای آسمان با سخاوت گشوده می‌شوند. هنگامی که دست خیری به سوی مدرسه‌ای برای کودکان کم‌توان دراز می‌شود، نسیم رحمت و مهربانی در جان و زندگی فرد جاری می‌گردد."
+      },
+      {
+        arabic: "الْبَرَكَةُ فِي مَالِ مَنْ آتَى الزَّكَاةَ وَوَاسَى الْمُؤْمِنِينَ.",
+        persian: "برکت در مال کسی است که حقوق الهی را بپردازد و با هم‌نوعان خویش همدلی و مواسات نماید.",
+        commentary: "تفسیر معرفتی: همدلی و یاری‌رسانی به کودکانی که جهان را متفاوت تجربه می‌کنند، برکت ماندگاری است که رزق و سلامت خانواده را فزونی می‌بخشد."
+      },
+      {
+        arabic: "أَعْجَزُ النَّاسِ مَنْ عَجَزَ عَنِ الدُّعَاءِ، وَأَبْخَلُ النَّاسِ مَنْ بَخِلَ بِالسَّلَامِ.",
+        persian: "ناتوان‌ترین مردم کسی است که از دعا کردن عاجز باشد و بخیل‌ترین آنان کسی است که از سلام بخل ورزد.",
+        commentary: "تفسیر معرفتی: پیوند دعا با عمل خیر، اراده انسان را تقویت می‌کند. تقاضای حاجت از خدا زمانی دل‌نشین‌تر می‌شود که همراه با التیام بخشیدن به رنج فرزندی معصوم باشد."
+      },
+      {
+        arabic: "فِي تَقَلُّبِ الْأَحْوَالِ عُلِمَ جَوَاهِرُ الرِّجَالِ.",
+        persian: "در دگرگونی‌های روزگار، گوهر اصیل مردان شناخته می‌شود.",
+        commentary: "تفسیر معرفتی: جوهره فتوت و جوانمردی، در مواجهه با آزمون‌ها و حمایت از اقشار نیازمند پدیدار می‌گردد. همیاری با پدران و مادران صبور کودکان اوتیسم، جلوه‌ای از این فتوت والا است."
+      },
+      {
+        arabic: "طُوبَى لِمَنْ ذَلَّ فِي نَفْسِهِ، وَطَابَ كَسْبُهُ، وَأَنْفَقَ الْفَضْلَ مِنْ مَالِهِ.",
+        persian: "خوشا به حال آن کس که خود را متواضع داند، کسبش پاکیزه باشد و مازاد مال خویش را انفاق نماید.",
+        commentary: "تفسیر معرفتی: پاکی درون و بخشش مازاد، زنگار حرص را از میان می‌برد و گشایشی معنوی پدید می‌آورد که دل را آرام و امیدوار می‌سازد."
+      },
+      {
+        arabic: "إِنَّ أَعْظَمَ الْحَسَرَاتِ يَوْمَ الْقِيَامَةِ، حَسْرَةُ رَجُلٍ كَسَبَ مَالاً فِي غَيْرِ طَاعَةِ اللَّهِ.",
+        persian: "بزرگ‌ترین حسرت‌ها در روز قیامت، حسرت کسی است که مالی را در غیر راه طاعت خدا گرد آورد.",
+        commentary: "تفسیر معرفتی: بهره‌مندی از نعمت‌ها در مسیر توانمندسازی نونهالان محروم، ذخیره‌ای امن و شادی‌آفرین برای فردای انسان خواهد بود."
+      },
+      {
+        arabic: "الْإِحْسَانُ يَقْطَعُ اللِّسَانَ.",
+        persian: "نیکی و احسان، زبان‌ها را نرم و دل‌ها را تسخیر می‌کند.",
+        commentary: "تفسیر معرفتی: محبت و احسان به خردسالان با نیازهای ویژه، نوری از مهر در جامعه می‌پراکند که بذر آرامش و صفا را در دل‌ها بارور می‌سازد."
+      },
+      {
+        arabic: "دَاوُوا مَرْضَاكُمْ بِالصَّدَقَةِ.",
+        persian: "بیماران خود را با بخشش و صدقه درمان کنید.",
+        commentary: "تفسیر معرفتی: این رهنمود ارزشمند نشان می‌دهد گره‌گشایی از احوال ناتوانان، مایه عافیت جان و آرامش روان خانواده می‌گردد."
+      },
+      {
+        arabic: "مَنْ جَادَ سَادَ، وَمَنْ بَخِلَ رَذُلَ.",
+        persian: "هر که بخشش کرد به بزرگواری رسید، و هر که بخل ورزید فرومایه شد.",
+        commentary: "تفسیر معرفتی: بزرگی انسان در گستره دست سخاوتمند اوست. مشارکت در فراهم‌آوری اتاق‌های بازی و گفتاردرمانی برای کودکان استثنایی، مایه افتخار و شرف انسانی است."
+      },
+      {
+        arabic: "أَكْرِمُوا عَشِيرَتَكُمْ، فَإِنَّهُمْ جَنَاحُكُمُ ا
